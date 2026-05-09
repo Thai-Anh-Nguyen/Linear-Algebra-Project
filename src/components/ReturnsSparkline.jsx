@@ -1,17 +1,19 @@
 import { LineChart, Line, ResponsiveContainer, Tooltip } from "recharts";
-import { DAILY_RETURNS, STOCK_COLORS } from "../data/stockData";
-
-// Cumulative log-return series for a given ticker
-function cumulative(ticker) {
-  let cum = 0;
-  return DAILY_RETURNS[ticker].map((d) => {
-    cum += d.r;
-    return { date: d.date, v: cum };
-  });
-}
+import { useData } from "../context/DataContext";
 
 export default function ReturnsSparkline({ ticker }) {
-  const data = cumulative(ticker);
+  const { data: globalData } = useData();
+  const { DAILY_RETURNS, STOCK_COLORS } = globalData;
+
+  // Cumulative log-return series for a given ticker
+  const data = (() => {
+    let cum = 0;
+    return DAILY_RETURNS[ticker]?.map((d) => {
+      cum += d.r;
+      return { date: d.date, v: cum };
+    }) || [];
+  })();
+
   const last = data[data.length - 1]?.v ?? 0;
   const color = last >= 0 ? STOCK_COLORS[ticker] : "#A32D2D";
 

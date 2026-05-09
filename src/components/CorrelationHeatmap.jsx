@@ -1,4 +1,4 @@
-import { ALL_STOCKS, CORRELATION_MATRIX } from "../data/stockData";
+import { useData } from "../context/DataContext";
 
 function corrColor(v) {
   // red → white → green, mapped from -1..1
@@ -18,7 +18,9 @@ function corrColor(v) {
 }
 
 export default function CorrelationHeatmap({ stocks }) {
-  const tickers = stocks.length > 0 ? stocks : ALL_STOCKS;
+  const { data } = useData();
+  const { ALL_STOCKS, CORRELATION_MATRIX } = data;
+  const tickers = stocks && stocks.length > 0 ? stocks : ALL_STOCKS;
 
   return (
     <div className="heatmap-wrap">
@@ -34,8 +36,8 @@ export default function CorrelationHeatmap({ stocks }) {
 
         {/* data rows */}
         {tickers.map((row) => (
-          <>
-            <div key={`lbl-${row}`} className="heatmap-cell header row-header">{row}</div>
+          <div key={`row-${row}`} style={{ display: 'contents' }}>
+            <div className="heatmap-cell header row-header">{row}</div>
             {tickers.map((col) => {
               const v = CORRELATION_MATRIX[row]?.[col] ?? 0;
               return (
@@ -49,7 +51,7 @@ export default function CorrelationHeatmap({ stocks }) {
                 </div>
               );
             })}
-          </>
+          </div>
         ))}
       </div>
 
