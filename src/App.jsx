@@ -1,22 +1,24 @@
 import { useState } from "react";
 import "./App.css";
 
+import Portfolio   from "./tabs/Portfolio";
 import Overview    from "./tabs/Overview";
 import PCAAnalysis from "./tabs/PCAAnalysis";
 import { useData } from "./context/DataContext";
 
 const TABS = [
-  { id: "overview", label: "Input Data" },
-  { id: "pca",      label: "PCA Results" },
+  { id: "overview",  label: "Input Data" },
+  { id: "pca",       label: "PCA Results" },
+  { id: "portfolio", label: "Portfolio" },
 ];
 
 export default function App() {
-  const [tab, setTab] = useState("overview");
+  const [tab, setTab] = useState("portfolio");
   const { data } = useData();
   const { STOCKS, PCA_SCORES } = data;
 
-  const subtitle = STOCKS.length > 0 
-    ? `PCA Analytics · ${STOCKS.join(" / ")} · ${PCA_SCORES[0]?.date.split('-')[0] || ''}`
+  const subtitle = STOCKS.length > 0
+    ? `PCA Analytics · ${STOCKS.join(" / ")} · ${PCA_SCORES?.[0]?.date?.split('-')[0] || ''}`
     : "EigenVest Analytics";
 
   return (
@@ -46,8 +48,9 @@ export default function App() {
         ))}
       </nav>
 
-      {tab === "overview" && <Overview />}
-      {tab === "pca"      && <PCAAnalysis />}
+      {tab === "overview"  && <Overview />}
+      {tab === "pca"       && <PCAAnalysis />}
+      {tab === "portfolio" && <Portfolio />}
     </div>
   );
 }

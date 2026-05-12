@@ -1,7 +1,7 @@
 import { useState } from "react";
 import VarianceBars from "../components/VarianceBars";
 import LoadingsChart from "../components/LoadingsChart";
-import ScatterPlot from "../components/ScatterPlot";
+import CumulativeVarianceChart from "../components/CumulativeVarianceChart";
 import MetricCard from "../components/MetricCard";
 import { useData } from "../context/DataContext";
 
@@ -120,8 +120,8 @@ export default function PCAAnalysis() {
         </div>
 
         <div className="chart-card">
-          <h3>Daily PC Scores (PC1 vs PC2)</h3>
-          <ScatterPlot />
+          <h3>Cumulative Variance Explained</h3>
+          <CumulativeVarianceChart />
         </div>
       </div>
 
