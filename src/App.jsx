@@ -31,7 +31,7 @@ export default function App() {
           </svg>
         </div>
         <div>
-          <div className="ev-title">EigenVest Analytics</div>
+          <div className="ev-title">Stock Analysis</div>
           <div className="ev-sub">{subtitle}</div>
         </div>
       </header>
